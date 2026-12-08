@@ -4,3 +4,5 @@
 .learn-button{width:100%;background:#24253a;border-color:#9294ff}.known-companies{border:1px solid #5e6270;border-radius:16px;padding:16px}.known-companies h2{font-size:1.25rem}.known-company{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #353842}.known-company span{flex:1;overflow-wrap:anywhere}.small{min-height:38px;padding:8px 10px;font-size:.85rem}.invoice-row{border:1px solid #555b68;border-radius:16px;padding:14px;margin:16px 0}.invoice-row h3{margin:0 0 12px}.invoice-total{margin:20px 0;font-size:1.05rem}
 
 .archive-actions{display:flex;gap:8px;flex-wrap:wrap}.archive-actions .danger{background:#4a1518;border-color:#d56b72}.archive-actions button{white-space:nowrap}
+
+.rotary-documentation{margin-top:30px;padding:20px;border:2px solid #b68a35;border-radius:18px;background:#302512;color:#fff1cf}.rotary-documentation h3{margin:0 0 10px;color:#ffd47a;font-size:1.2rem}.rotary-documentation>p{color:#f0dfb8;line-height:1.55}.rotary-documentation .invoice-row{border-color:#8b6a32;background:#241d12}.rotary-documentation .invoice-total{color:#ffe0a0}.rotary-documentation input{border-color:#9c7b43;background:#17130d}
