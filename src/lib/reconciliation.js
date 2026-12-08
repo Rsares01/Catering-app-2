@@ -16,6 +16,12 @@ export function calculateEveningResult({ cashLeft = 0, card = 0, payouts = 0, vo
   return Math.round((total + Number.EPSILON) * 100) / 100;
 }
 
+export function calculateRotaryResult({ cash = 0, card = 0, other = 0, payouts = 0, receipts = 0, sales = 0 } = {}) {
+  const total = parseEuro(cash) + parseEuro(card) + parseEuro(other) +
+    parseEuro(payouts) + parseEuro(receipts) - parseEuro(sales);
+  return Math.round((total + Number.EPSILON) * 100) / 100;
+}
+
 export function filterArchiveRecords(records, rotaryOnly = false) {
   return (Array.isArray(records) ? records : []).filter(record =>
     rotaryOnly ? record?.kind === 'Montags Rotary' : record?.kind !== 'Montags Rotary'
