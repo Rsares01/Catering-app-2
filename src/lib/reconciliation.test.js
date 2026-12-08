@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateEveningResult, filterArchiveRecords, parseEuro } from './reconciliation.js';
+import { calculateEveningResult, calculateRotaryResult, filterArchiveRecords, parseEuro } from './reconciliation.js';
 
 test('German currency parsing handles thousands and decimals', () => {
   assert.equal(parseEuro('1.234,56'), 1234.56);
@@ -15,6 +15,11 @@ test('open company invoices are added once to the reconciliation', () => {
     cashLeft: '150,00', card: '1.579,60', openInvoices: '680,20',
     payouts: '75,00', sales: '2.358,90'
   }), 125.9);
+});
+
+test('Rotary cash payouts and receipt-backed payouts are added back to payment reconciliation', () => {
+  assert.equal(calculateRotaryResult({ cash: 50, card: 720, payouts: 60, receipts: 40, sales: 840 }), 30);
+  assert.equal(calculateRotaryResult({ cash: '50,00', card: '720,00', payouts: '60,00', receipts: '40,00', sales: '840,00' }), 30);
 });
 
 test('Rotary invoice amounts can be excluded by passing zero', () => {
