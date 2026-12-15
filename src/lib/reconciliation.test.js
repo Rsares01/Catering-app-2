@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateEveningResult, calculateRotaryResult, filterArchiveRecords, parseEuro } from './reconciliation.js';
+import { calculateCashFromNotes, calculateEveningResult, calculateRotaryResult, filterArchiveRecords, parseEuro } from './reconciliation.js';
 
 test('German currency parsing handles thousands and decimals', () => {
   assert.equal(parseEuro('1.234,56'), 1234.56);
@@ -62,4 +62,11 @@ test('400 deterministic reconciliation cases preserve arithmetic and archive par
     assert.notEqual(regular[0].kind, 'Montags Rotary');
     assert.equal(rotary[0].kind, 'Montags Rotary');
   }
+});
+
+
+test('cash note counting totals 100, 50, 20, 10 and 5 euro notes', () => {
+  assert.equal(calculateCashFromNotes({100:1,50:2,20:3,10:4,5:5}), 295);
+  assert.equal(calculateCashFromNotes({100:0,50:0,20:0,10:0,5:0}), 0);
+  assert.equal(calculateCashFromNotes({100:1.9,50:-2,20:'3',10:'abc',5:2}), 175);
 });
