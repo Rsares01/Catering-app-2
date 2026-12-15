@@ -27,3 +27,13 @@ export function filterArchiveRecords(records, rotaryOnly = false) {
     rotaryOnly ? record?.kind === 'Montags Rotary' : record?.kind !== 'Montags Rotary'
   );
 }
+
+
+export function calculateCashFromNotes(counts = {}) {
+  const denominations = [100, 50, 20, 10, 5];
+  const total = denominations.reduce((sum, denomination) => {
+    const quantity = Math.max(0, Math.floor(Number(counts?.[denomination]) || 0));
+    return sum + quantity * denomination;
+  }, 0);
+  return Math.round((total + Number.EPSILON) * 100) / 100;
+}
